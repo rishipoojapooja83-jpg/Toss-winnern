@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Toss Mafia — Prediction Channel</title>
+  <meta name="description" content="Toss Mafia [Estd_2022] — Join the trusted toss prediction channel." />
+
+  <style>
+    :root{
+      --accent: #d4af37; /* gold */
+      --bg-dark: #060612;
+      --card-bg: rgba(10,10,12,0.6);
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius: 16px;
+      --blur: 10px;
+      --max-width: 980px;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(ellipse at center, rgba(10,12,20,1) 0%, rgba(2,2,6,1) 60%);
+      color: #fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* background logo layer */
+    .bg-logo {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.22;
+      filter: blur(6px) saturate(80%) contrast(0.9);
+    }
+    .bg-logo .img {
+      width: min(680px, 72%);
+      height: min(680px, 72%);
+      background-image: url('logo.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      mix-blend-mode: multiply;
+      transform: translateY(-10px) scale(1);
+    }
+
+    /* main container */
+    .wrap{
+      position: relative;
+      z-index: 2;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 40px 20px;
+    }
+
+    .card{
+      width: 100%;
+      max-width: var(--max-width);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.22));
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      padding: 32px;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap: 28px;
+      align-items:center;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(212,175,55,0.08);
+    }
+
+    /* left content */
+    .left{
+      padding: 8px 12px;
+    }
+    .brand {
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo-small {
+      width:84px;
+      height:84px;
+      border-radius:12px;
+      background-image: url('logo.png');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .title {
+      line-height:1.02;
+    }
+    .title h1{
+      margin:0;
+      font-size: clamp(20px, 3.2vw, 34px);
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      font-weight:700;
+    }
+    .title p{
+      margin:4px 0 0 0;
+      color: #dcd6c7;
+      opacity:0.92;
+      font-size:14px;
+    }
+
+    .headline {
+      margin-top: 18px;
+      font-size: clamp(16px, 1.8vw, 18px);
+      color:#fff;
+      opacity:0.95;
+    }
+    .desc {
+      margin-top:12px;
+      color:#e7e2d7;
+      opacity:0.85;
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    /* right panel - card with timer and join */
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;
+      border-radius:12px;
+      border: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:stretch;
+    }
+    .clock{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .clock .live{
+      font-size:18px;
+      font-weight:700;
+      color:#fff;
+    }
+    .clock .date{
+      font-size:13px;
+      color:#dcd6c7;
+      opacity:0.8;
+    }
+
+    .countdown {
+      margin-top:8px;
+      padding:12px;
+      border-radius:10px;
+      background: linear-gradient(90deg, rgba(212,175,55,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(212,175,55,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .cd-label { font-size:13px; color:#fff; opacity:0.9; }
+    .cd-time { font-weight:800; font-size:20px; color:#fff; letter-spacing:1px; }
+
+    .actions{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .btn-join {
+      flex:1;
+      text-decoration:none;
+      display:inline-flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(212,175,55,0.95), rgba(180,140,40,0.95));
+      color:#0b0b0b;
+      font-weight:800;
+      letter-spacing:0.5px;
+      box-shadow: 0 10px 30px rgba(212,175,55,0.12);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .btn-join:active{ transform: translateY(1px); }
+
+    .btn-copy {
+      padding:10px 12px;
+      border-radius:10px;
+      background: transparent;
+      border: 1px dashed rgba(255,255,255,0.06);
+      color:#fff;
+      font-weight:600;
+      font-size:13px;
+    }
+
+    .footer-note {
+      margin-top:8px;
+      font-size:12px;
+      color:#dcd6c7;
+      opacity:0.8;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; padding:20px; gap:16px; }
+      .bg-logo { opacity:0.14; }
+      .logo-small{ width:64px; height:64px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative big faded logo in background -->
+  <div class="bg-logo" aria-hidden="true">
+    <div class="img"></div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" role="main" aria-labelledby="main-heading">
+      <div class="left">
+        <div class="brand">
+          <div class="logo-small" aria-hidden="true"></div>
+          <div class="title">
+            <h1 id="main-heading">Toss Mafia <span style="font-size:14px;color:#fff;opacity:0.8;font-weight:600;">[Estd_2022]</span></h1>
+            <p>India’s Most Trusted Toss Prediction Channel</p>
+          </div>
+        </div>
+
+        <div class="headline">सटीक टॉस प्रेडिक्शन — तेज़ और भरोसेमंद</div>
+        <div class="desc">
+          यहाँ मिलेंगे मैच से पहले जल्द और क्लियर predictions — बुकमार्क करो और जुड़ जाओ। नीचे दिए गए बटन से हमारे Telegram चैनल में सीधे जुड़ो।
+        </div>
+
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <div style="padding:10px 12px; border-radius:10px; background:var(--glass); border:1px solid rgba(255,255,255,0.02);">
+            <strong>Focus:</strong> Toss Predictions · Live Updates
+          </div>
+          <div style="padding:10px 12px; border-radius:10px; background:var(--glass-2); border:1px solid rgba(255,255,255,0.02);">
+            <strong>Language:</strong> हिंदी (Hindi)
+          </div>
+        </div>
+
+        <p class="footer-note">नोट: परिणाम केवल सूचना के लिए हैं — जिम्मेदारी यूजर की अपनी।</p>
+      </div>
+
+      <aside class="panel" aria-label="Join & Timing panel">
+        <div class="clock">
+          <div>
+            <div class="live" id="liveClock">--:--:--</div>
+            <div class="date" id="liveDate">--</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px;color:#dcd6c7;opacity:0.9;">Channel</div>
+            <div style="font-weight:800;color:var(--accent);">Toss Mafia</div>
+          </div>
+        </div>
+
+        <div class="countdown" title="Next Prediction Countdown">
+          <div>
+            <div class="cd-label">Next Prediction in</div>
+            <div class="cd-time" id="cdTime">--:--:--</div>
+          </div>
+          <div style="text-align:right; font-size:12px; color:#e9dfc8; opacity:0.9;">
+            Target: <span id="targetLabel">19:30</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn-join" id="joinBtn" href="https://t.me/+W3Oi5AhhMP4xMmM1" target="_blank" rel="noopener noreferrer">
+            जुड़ो आज ही — Telegram Channel
+          </a>
+          <button class="btn-copy" id="copyLink" title="Copy link">कॉपि</button>
+        </div>
+
+        <div style="font-size:13px;color:#dcd6c7; opacity:0.9; margin-top:6px;">
+          सार्वजनिक लिंक: <code style="background:transparent;color:#fff;padding:6px;border-radius:6px;">https://t.me/+W3Oi5AhhMP4xMmM1</code>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    // Live Clock
+    function pad(n){ return n<10 ? '0'+n : n; }
+    function updateLiveClock(){
+      const now = new Date();
+      const hh = pad(now.getHours());
+      const mm = pad(now.getMinutes());
+      const ss = pad(now.getSeconds());
+      document.getElementById('liveClock').textContent = hh + ':' + mm + ':' + ss;
+      const options = { weekday:'short', year:'numeric', month:'short', day:'numeric' };
+      document.getElementById('liveDate').textContent = now.toLocaleDateString(undefined, options);
+    }
+    setInterval(updateLiveClock, 250);
+    updateLiveClock();
+
+    // Countdown to next 19:30 (local time)
+    function getNextTargetHourMin(hour=19, minute=30){
+      const now = new Date();
+      let target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, minute, 0, 0);
+      if (target.getTime() <= now.getTime()) {
+        // already passed today -> next day
+        target.setDate(target.getDate() + 1);
+      }
+      return target;
+    }
+
+    let target = getNextTargetHourMin(19,30);
+    function updateCountdown(){
+      const now = new Date();
+      let diff = Math.max(0, Math.floor((target - now) / 1000)); // seconds
+      const days = Math.floor(diff / 86400);
+      diff %= 86400;
+      const hours = Math.floor(diff / 3600);
+      diff %= 3600;
